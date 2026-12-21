@@ -7,7 +7,12 @@
     "client"
   ],
   "scripts": {
-    "test": "echo \"Error: no test specified\" && exit 1"
+    "build": "npm run build --workspaces",
+    "typecheck": "npm run typecheck --workspaces",
+    "dev:server": "npm run dev -w server",
+    "dev:client": "npm run dev -w client",
+    "start:server": "npm run start -w server",
+    "start:client": "npm run start -w client"
   },
   "repository": {
     "type": "git",

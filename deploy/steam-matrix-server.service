@@ -1,0 +1,25 @@
+[Unit]
+Description=Steam Matrix Rich Presence server (Matrix bot + presence API)
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=steam-matrix
+Group=steam-matrix
+WorkingDirectory=/opt/steam-matrix-presence/server
+EnvironmentFile=/opt/steam-matrix-presence/server/.env
+Environment=MATRIX_STORAGE_PATH=/var/lib/steam-matrix/bot.json
+StateDirectory=steam-matrix
+ExecStart=/usr/bin/node /opt/steam-matrix-presence/server/dist/index.js
+Restart=on-failure
+RestartSec=5
+
+# Hardening
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=strict
+ProtectHome=true
+
+[Install]
+WantedBy=multi-user.target
