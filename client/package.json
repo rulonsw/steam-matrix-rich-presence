@@ -1,12 +1,14 @@
 {
   "name": "@steam-matrix/client",
   "version": "1.0.0",
+  "type": "module",
   "main": "dist/index.js",
   "scripts": {
     "start": "node dist/index.js",
-    "dev": "nodemon --watch src --ext ts --exec ts-node src/index.ts",
-    "typecheck": "tsc --noEmit",
-    "build": "tsc"
+    "dev": "tsx watch src/index.ts",
+    "typecheck": "tsc -p tsconfig.test.json",
+    "build": "tsc",
+    "test": "tsx --test test/detect.test.ts"
   },
   "dependencies": {
     "axios": "^1.4.0",

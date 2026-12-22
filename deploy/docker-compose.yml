@@ -1,0 +1,19 @@
+services:
+  server:
+    build:
+      context: ..
+      dockerfile: Dockerfile
+    env_file:
+      - ../server/.env
+    environment:
+      PORT: "3000"
+      MATRIX_STORAGE_PATH: /data/bot.json
+      STATE_DB_PATH: /data/presence.db
+    ports:
+      - "3000:3000"
+    volumes:
+      - steam-matrix-data:/data
+    restart: unless-stopped
+
+volumes:
+  steam-matrix-data:
