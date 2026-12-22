@@ -2,6 +2,9 @@
   "name": "steam-matrix-rich-presence",
   "version": "1.0.0",
   "description": "Open implementation of Matrix's bot platform to provide rich presence to users in a particular Matrix chat.",
+  "engines": {
+    "node": ">=20"
+  },
   "workspaces": [
     "server",
     "client"
@@ -9,6 +12,10 @@
   "scripts": {
     "build": "npm run build --workspaces",
     "typecheck": "npm run typecheck --workspaces",
+    "test": "npm run test --workspaces --if-present",
+    "test:integration": "npm run test:integration -w server",
+    "smoke": "npm run build && npm run test:integration",
+    "ci": "npm run typecheck && npm run build && npm test && npm run test:integration",
     "dev:server": "npm run dev -w server",
     "dev:client": "npm run dev -w client",
     "start:server": "npm run start -w server",
@@ -26,7 +33,6 @@
   "homepage": "https://github.com/rulonsw/steam-matrix-rich-presence#readme",
   "devDependencies": {
     "typescript": "^5.0.0",
-    "ts-node": "^10.9.1",
-    "nodemon": "^3.0.1"
+    "tsx": "^4.23.16"
   }
 }
