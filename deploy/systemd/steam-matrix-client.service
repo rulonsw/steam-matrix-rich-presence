@@ -1,0 +1,24 @@
+[Unit]
+Description=Steam Matrix Rich Presence client (local Steam process watcher)
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+# Adjust this to the desktop user who is logged into Steam.
+User=steam-matrix
+Group=steam-matrix
+WorkingDirectory=/opt/steam-matrix-presence/client
+EnvironmentFile=/opt/steam-matrix-presence/client/.env
+ExecStart=/usr/bin/node /opt/steam-matrix-presence/client/dist/index.js
+Restart=on-failure
+RestartSec=5
+
+# Hardening
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=strict
+ProtectHome=read-only
+
+[Install]
+WantedBy=multi-user.target
